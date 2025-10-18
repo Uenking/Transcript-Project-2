@@ -1,12 +1,22 @@
 import java.util.Scanner;
 
+/**
+ * This class allows the user to aintain a list of the courses they have taken and output a summary that lists their total credits for all courses, 
+ * regardless of the grade, and their Grade Point Average
+ * 
+ * @author Thomas Uenking
+ * 
+ */
+
 public class Transcript {
 
     public static final int MAX_COURSES = 50;
 
     /**
-     * Main method description
-     * @param args
+     * Main method that prints out the user interface and prompts the user
+     * to select an option regarding their transcript
+     * 
+     * @param args command line arguments (not used)
      */
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
@@ -104,6 +114,13 @@ public class Transcript {
         input.close();
     }
 
+    /**
+     * Validates if a grade can be accepted
+     * 
+     * @param grade the letter grade to validate
+     * @return true if the grade is valid
+     * false otherwise
+     */
     public static boolean isValidGrade(String grade) {
         if (grade == null) return false;
         String[] validGrades = {"A+", "A", "A-", "B+", "B", "B-",
@@ -114,6 +131,21 @@ public class Transcript {
         return false;
     }
 
+    /**
+     * Calculates the total credits for all or selected department courses
+     * 
+     * @param numberOfCourses current number of courses
+     * @param departments array of department names
+     * @param numbers array of course numbers
+     * @param credits array of course credit values
+     * @param grades array of course grades 
+     * @param department department name of the new course
+     * @param number course number
+     * @param numberOfCredits credit hours for the course 
+     * @param grade letter grade for the course
+     * @return the updated number of courses
+     * @throws IllegalArgumentException if any argument is invalid or arrays are full
+     */
     public static int addCourse(int numberOfCourses, String[] departments, int[] numbers,
                                 int[] credits, String[] grades, String department,
                                 int number, int numberOfCredits, String grade) {
@@ -149,6 +181,16 @@ public class Transcript {
         return numberOfCourses + 1;
     }
 
+    /**
+     * Calculates the total credits for all or selected department courses
+     * 
+     * @param numberOfCourses current number of courses recorded
+     * @param departments array of deparment names
+     * @param credits array of credit values
+     * @param department department filter
+     * @return total number of credits maching the filter
+     * @throws IllegalArgumentException if input arrays or department are invalid
+     */
     public static int getTotalCredits(int numberOfCourses, String[] departments,
                                       int[] credits, String department) {
 
@@ -170,6 +212,17 @@ public class Transcript {
         return total;
     }
 
+ /**
+     * Calculates the Grade Point Average for all or selected department courses.
+     *
+     * @param numberOfCourses number of courses recorded
+     * @param departments array of department names
+     * @param credits array of credit hours
+     * @param grades array of letter grades
+     * @param department department filter
+     * @return GPA as a double, rounded to three decimal places
+     * @throws IllegalArgumentException if input validation fails
+     */
     public static double calculateGPA(int numberOfCourses, String[] departments,
                                       int[] credits, String[] grades, String department) {
 
@@ -198,9 +251,23 @@ public class Transcript {
             }
         }
 
-        return totalGradedCredits == 0 ? 0.0 : totalPoints / totalGradedCredits;
+        return totalGradedCredits == 0 ? 0.0 
+       : Math.round((totalPoints / totalGradedCredits) * 1000.0) / 1000.0;
+
     }
 
+  /**
+     * Returns a formatted string of courses matching a given department or all courses.
+     *
+     * @param numberOfCourses number of courses recorded
+     * @param departments array of department names
+     * @param numbers array of course numbers
+     * @param credits array of credit values
+     * @param grades array of course grades
+     * @param department department filter ("All" for all departments)
+     * @return formatted string containing each course line
+     * @throws IllegalArgumentException if validation fails
+     */   
     public static String getTranscript(int numberOfCourses, String[] departments,
                                        int[] numbers, int[] credits, String[] grades,
                                        String department) {
@@ -232,6 +299,16 @@ public class Transcript {
         return result;
     }
 
+    /**
+     * Formats a course into a standard line of text showing department, number,
+     * credits, and grade.
+     *
+     * @param department department name
+     * @param number course number
+     * @param credits number of credit hours
+     * @param grade letter grade
+     * @return formatted string representation of the course
+     */
     public static String toString(String department, int number, int credits, String grade) {
         return String.format("%3s %3d    %1d      %-2s", department, number, credits, grade);
     }
