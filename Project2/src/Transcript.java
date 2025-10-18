@@ -10,7 +10,22 @@ import java.util.Scanner;
 
 public class Transcript {
 
+    /** 
+    * The maximum number of courses that can be stored in a transcript.
+    * Used to define the array size for course data.
+    */
     public static final int MAX_COURSES = 50;
+    /**
+     * The minimum number of credits allowed for any course.
+     * Courses with fewer credits than this value are considered invalid.
+     */
+    public static final int MIN_CREDITS = 1;
+
+    /**
+     * The maximum number of credits allowed for any course.
+     * Courses with more credits than this value are considered invalid.
+     */
+    public static final int MAX_CREDITS = 5;
 
     /**
      * Main method that prints out the user interface and prompts the user
@@ -68,7 +83,7 @@ public class Transcript {
 
                     System.out.print("Credits: ");
                     int credit = input.nextInt();
-                    if (credit < 1 || credit > 5) {
+                    if (credit < MIN_CREDITS || credit > MAX_CREDITS) {
                         System.out.println("Invalid credits");
                         break;
                     }
@@ -164,13 +179,13 @@ public class Transcript {
         for (int i = 0; i < numberOfCourses; i++) {
             if (departments[i] == null) throw new IllegalArgumentException("Null department");
             if (numbers[i] <= 0) throw new IllegalArgumentException("Invalid number");
-            if (credits[i] < 1 || credits[i] > 5) throw new IllegalArgumentException("Invalid credits");
+            if (credits[i] < MIN_CREDITS || credits[i] > MAX_CREDITS) throw new IllegalArgumentException("Invalid credits");
             if (!isValidGrade(grades[i])) throw new IllegalArgumentException("Invalid grade");
         }
 
         if (department == null) throw new IllegalArgumentException("Cannot add null department");
         if (number <= 0) throw new IllegalArgumentException("Cannot add invalid number");
-        if (numberOfCredits < 1 || numberOfCredits > 5) throw new IllegalArgumentException("Cannot add invalid credits");
+        if (numberOfCredits < MIN_CREDITS || numberOfCredits > MAX_CREDITS) throw new IllegalArgumentException("Cannot add invalid credits");
         if (!isValidGrade(grade)) throw new IllegalArgumentException("Cannot add invalid grade");
 
         departments[numberOfCourses] = department;
@@ -204,7 +219,7 @@ public class Transcript {
         int total = 0;
         for (int i = 0; i < numberOfCourses; i++) {
             if (departments[i] == null) throw new IllegalArgumentException("Null department");
-            if (credits[i] < 1 || credits[i] > 5) throw new IllegalArgumentException("Invalid credits");
+            if (credits[i] < MIN_CREDITS || credits[i] > MAX_CREDITS) throw new IllegalArgumentException("Invalid credits");
             if (department.equalsIgnoreCase("All") || departments[i].equals(department)) {
                 total += credits[i];
             }
@@ -240,7 +255,7 @@ public class Transcript {
 
         for (int i = 0; i < numberOfCourses; i++) {
             if (departments[i] == null) throw new IllegalArgumentException("Null department");
-            if (credits[i] < 1 || credits[i] > 5) throw new IllegalArgumentException("Invalid credits");
+            if (credits[i] < MIN_CREDITS || credits[i] > MAX_CREDITS) throw new IllegalArgumentException("Invalid credits");
             if (!isValidGrade(grades[i])) throw new IllegalArgumentException("Invalid grade");
 
             if (department.equalsIgnoreCase("All") || departments[i].equals(department)) {
@@ -288,7 +303,7 @@ public class Transcript {
         for (int i = 0; i < numberOfCourses; i++) {
             if (departments[i] == null) throw new IllegalArgumentException("Null department");
             if (numbers[i] <= 0) throw new IllegalArgumentException("Invalid number");
-            if (credits[i] < 1 || credits[i] > 5) throw new IllegalArgumentException("Invalid credits");
+            if (credits[i] < MIN_CREDITS || credits[i] > MAX_CREDITS) throw new IllegalArgumentException("Invalid credits");
             if (!isValidGrade(grades[i])) throw new IllegalArgumentException("Invalid grade");
 
             if (department.equalsIgnoreCase("All") || departments[i].equals(department)) {
