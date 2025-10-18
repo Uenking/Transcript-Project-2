@@ -1,13 +1,12 @@
 import java.util.Scanner;
 
 /**
- * This class allows the user to aintain a list of the courses they have taken and output a summary that lists their total credits for all courses, 
+ * This class allows the user to maintain a list of the courses they have taken and output a summary that lists their total credits for all courses, 
  * regardless of the grade, and their Grade Point Average
  * 
  * @author Thomas Uenking
  * 
  */
-
 public class Transcript {
 
     /** 
@@ -42,7 +41,7 @@ public class Transcript {
         String[] grades = new String[MAX_COURSES];
 
         int numberOfCourses = 0;
-        char option;
+        char option =' ';
 
         do {
             System.out.println();
@@ -60,8 +59,13 @@ public class Transcript {
             System.out.println();
             System.out.print("Option: ");
 
-            String line = input.next();
-            option = Character.toUpperCase(line.charAt(0));
+            String line = input.next().trim().toUpperCase();
+            if (line.length() != 1) {
+                System.out.println("Invalid option");
+                continue;
+            }
+
+            option = line.charAt(0);
             System.out.println();
 
             switch (option) {
@@ -147,7 +151,7 @@ public class Transcript {
     }
 
     /**
-     * Calculates the total credits for all or selected department courses
+     * Adds a course to the transcript after validating input.
      * 
      * @param numberOfCourses current number of courses
      * @param departments array of department names
@@ -200,10 +204,10 @@ public class Transcript {
      * Calculates the total credits for all or selected department courses
      * 
      * @param numberOfCourses current number of courses recorded
-     * @param departments array of deparment names
+     * @param departments array of department names
      * @param credits array of credit values
      * @param department department filter
-     * @return total number of credits maching the filter
+     * @return total number of credits matching the filter
      * @throws IllegalArgumentException if input arrays or department are invalid
      */
     public static int getTotalCredits(int numberOfCourses, String[] departments,
@@ -227,7 +231,7 @@ public class Transcript {
         return total;
     }
 
- /**
+    /**
      * Calculates the Grade Point Average for all or selected department courses.
      *
      * @param numberOfCourses number of courses recorded
@@ -271,7 +275,7 @@ public class Transcript {
 
     }
 
-  /**
+    /**
      * Returns a formatted string of courses matching a given department or all courses.
      *
      * @param numberOfCourses number of courses recorded
